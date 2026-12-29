@@ -19,7 +19,7 @@ android {
     }
     signingConfigs {
         create("universal") {
-            storeFile = file("../key.jks")
+            storeFile = file(System.getenv("KEYSTORE_FILE") ?: "../key.jks")
             storePassword = System.getenv("KEY_ANDROID")
             keyAlias = "key0"
             keyPassword = System.getenv("KEY_ANDROID")

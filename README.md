@@ -49,7 +49,9 @@ Requirements: JDK 17 and an Android SDK with platform 34.
 ./gradlew assembleDebug
 ```
 
-The debug APK is written to `app/build/outputs/apk/debug/`. Release builds use the bundled `key.jks` and read its password from the `KEY_ANDROID` environment variable; for your own releases, replace the signing configuration with your own keystore.
+The debug APK is written to `app/build/outputs/apk/debug/`.
+
+Release builds are signed with a keystore whose path comes from `KEYSTORE_FILE` (default: the bundled `key.jks`) and whose password comes from `KEY_ANDROID`. This fork's release workflow (`.github/workflows/release.yml`) reads them from the repository secrets `KEYSTORE_BASE64` and `KEY_ANDROID` when a `v*` tag is pushed, then publishes `DoNotTryAccessibility-<version>.apk` and `SHA256SUMS.txt` to [Releases](https://github.com/kilvz/DoNotTryAccessibility/releases).
 
 ## English edition notes
 
