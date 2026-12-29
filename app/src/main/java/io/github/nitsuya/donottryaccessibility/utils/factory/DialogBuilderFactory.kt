@@ -25,27 +25,27 @@ import com.highcapable.yukihookapi.hook.factory.method
 import com.highcapable.yukihookapi.hook.type.android.LayoutInflaterClass
 
 /**
- * 构造 [VB] 自定义 View 对话框
- * @param isDisableMaterial3 是否禁用 Material 3 风格对话框 - 默认否
- * @param initiate 对话框方法体
+ * Creates a custom view dialog for [VB].
+ * @param isDisableMaterial3 whether to disable the Material 3 dialog style - defaults to false
+ * @param initiate dialog builder body
  */
 @JvmName(name = "showDialog_Generics")
 inline fun <reified VB : ViewBinding> Context.showDialog(isDisableMaterial3: Boolean = false, initiate: DialogBuilder<VB>.() -> Unit) =
     DialogBuilder<VB>(context = this, isDisableMaterial3, VB::class.java).apply(initiate).show()
 
 /**
- * 构造对话框
- * @param initiate 对话框方法体
- * @param isDisableMaterial3 是否禁用 Material 3 风格对话框 - 默认否
+ * Creates a dialog.
+ * @param initiate dialog builder body
+ * @param isDisableMaterial3 whether to disable the Material 3 dialog style - defaults to false
  */
 inline fun Context.showDialog(isDisableMaterial3: Boolean = false, initiate: DialogBuilder<*>.() -> Unit) =
     DialogBuilder<ViewBinding>(context = this, isDisableMaterial3).apply(initiate).show()
 
 /**
- * 对话框构造器
- * @param context 实例
- * @param isDisableMaterial3 是否禁用 Material 3 风格对话框 - 默认否
- * @param bindingClass [ViewBinding] 的 [Class] 实例 or null
+ * Dialog builder.
+ * @param context context instance
+ * @param isDisableMaterial3 whether to disable the Material 3 dialog style - defaults to false
+ * @param bindingClass [Class] instance of the [ViewBinding], or null
  */
 class DialogBuilder<VB : ViewBinding>(
     val context: Context,
@@ -53,22 +53,22 @@ class DialogBuilder<VB : ViewBinding>(
     private val bindingClass: Class<*>? = null
 ) {
 
-    /** 实例对象 */
+    /** Builder instance */
     private var instance: AlertDialog.Builder? = null
 
-    /** 对话框取消监听 */
+    /** Dialog cancel listener */
     private var onCancel: (() -> Unit)? = null
 
-    /** 对话框实例 */
+    /** Dialog instance */
     private var dialogInstance: Dialog? = null
 
-    /** 自定义布局 */
+    /** Custom layout view */
     private var customLayoutView: View? = null
 
     private val mainHandler = Handler(Looper.getMainLooper())
 
     /**
-     * 获取 [DialogBuilder] 绑定布局对象
+     * Gets the binding layout object for [DialogBuilder].
      * @return [VB]
      */
     val binding by lazy {
@@ -88,26 +88,26 @@ class DialogBuilder<VB : ViewBinding>(
         }
     }
 
-    /** 设置对话框不可关闭 */
+    /** Makes the dialog non-cancelable */
     fun noCancelable() {
         instance?.setCancelable(false)
     }
 
-    /** 设置对话框标题 */
+    /** Sets the dialog title */
     var title
         get() = ""
         set(value) {
             instance?.setTitle(value)
         }
 
-    /** 设置对话框消息内容 */
+    /** Sets the dialog message */
     var msg
         get() = ""
         set(value) {
             instance?.setMessage(value)
         }
 
-    /** 设置进度条对话框消息内容 */
+    /** Sets the message shown in the progress dialog */
     var progressContent
         get() = ""
         set(value) {
@@ -130,46 +130,46 @@ class DialogBuilder<VB : ViewBinding>(
         }
 
     /**
-     * 设置对话框确定按钮
-     * @param text 按钮文本内容
-     * @param callback 点击事件
+     * Sets the dialog positive button.
+     * @param text button label
+     * @param callback click handler
      */
     fun confirmButton(text: String = locale.confirm, callback: () -> Unit = {}) {
         instance?.setPositiveButton(text) { _, _ -> callback() }
     }
 
     /**
-     * 设置对话框取消按钮
-     * @param text 按钮文本内容
-     * @param callback 点击事件
+     * Sets the dialog negative button.
+     * @param text button label
+     * @param callback click handler
      */
     fun cancelButton(text: String = locale.cancel, callback: () -> Unit = {}) {
         instance?.setNegativeButton(text) { _, _ -> callback() }
     }
 
     /**
-     * 设置对话框第三个按钮
-     * @param text 按钮文本内容
-     * @param callback 点击事件
+     * Sets the dialog neutral button.
+     * @param text button label
+     * @param callback click handler
      */
     fun neutralButton(text: String = locale.more, callback: () -> Unit = {}) {
         instance?.setNeutralButton(text) { _, _ -> callback() }
     }
 
     /**
-     * 当对话框关闭时
-     * @param callback 回调
+     * Sets a callback invoked when the dialog is dismissed.
+     * @param callback callback
      */
     fun onCancel(callback: () -> Unit) {
         onCancel = callback
     }
 
-    /** 取消对话框 */
+    /** Dismisses the dialog */
     fun cancel() = dialogInstance?.cancel()
 
-    /** 显示对话框 */
+    /** Shows the dialog */
     fun show() {
-        /** 若当前自定义 View 的对话框没有调用 [binding] 将会对其手动调用一次以确保显示布局 */
+        /** If the custom view dialog has not accessed [binding] yet, access it once so the layout is created before showing */
         if (bindingClass != null) binding
         runCatching {
             instance?.create()?.apply {

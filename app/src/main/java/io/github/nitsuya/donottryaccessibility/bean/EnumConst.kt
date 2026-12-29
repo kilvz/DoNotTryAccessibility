@@ -1,15 +1,15 @@
 package io.github.nitsuya.donottryaccessibility.bean
 
 /**
- * 应用过滤条件类型定义类
+ * App filter type definitions.
  */
 enum class AppFiltersType {
-    /** 用户 */
+    /** User apps */
     USER,
 
-    /** 系统 */
+    /** System apps */
     SYSTEM,
 
-    /** 全部 */
+    /** All apps */
     ALL
 }

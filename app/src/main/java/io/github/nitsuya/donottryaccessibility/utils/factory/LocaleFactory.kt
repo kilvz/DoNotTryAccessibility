@@ -7,5 +7,5 @@ package io.github.nitsuya.donottryaccessibility.utils.factory
 
 import io.github.nitsuya.donottryaccessibility.generated.locale.AppLocale
 
-/** I18ns 实例 */
+/** I18n locale instance */
 lateinit var locale: AppLocale

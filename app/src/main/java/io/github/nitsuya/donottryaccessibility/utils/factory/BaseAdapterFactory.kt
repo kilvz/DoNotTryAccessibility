@@ -14,36 +14,36 @@ import com.highcapable.yukihookapi.hook.factory.method
 import com.highcapable.yukihookapi.hook.type.android.LayoutInflaterClass
 
 /**
- * 绑定 [BaseAdapter] 到 [ListView]
- * @param initiate 方法体
+ * Binds a [BaseAdapter] to a [ListView].
+ * @param initiate builder body
  * @return [BaseAdapter]
  */
 inline fun ListView.bindAdapter(initiate: BaseAdapterCreater.() -> Unit) =
     BaseAdapterCreater(context).apply(initiate).baseAdapter?.apply { adapter = this } ?: error("BaseAdapter not binded")
 
 /**
- * [BaseAdapter] 创建类
- * @param context 实例
+ * [BaseAdapter] creator class.
+ * @param context context instance
  */
 class BaseAdapterCreater(val context: Context) {
 
-    /** 当前 [List] 回调 */
+    /** Current [List] data callback */
     var listDataCallback: (() -> List<*>)? = null
 
-    /** 当前 [BaseAdapter] */
+    /** Current [BaseAdapter] */
     var baseAdapter: BaseAdapter? = null
 
     /**
-     * 绑定 [List] 到 [ListView]
-     * @param result 回调数据
+     * Binds the [List] data to the [ListView].
+     * @param result data provider callback
      */
     fun onBindDatas(result: (() -> List<*>)) {
         listDataCallback = result
     }
 
     /**
-     * 绑定 [BaseAdapter] 到 [ListView]
-     * @param bindViews 回调 - ([VB] 每项,[Int] 下标)
+     * Binds a [BaseAdapter] to a [ListView].
+     * @param bindViews callback - ([VB] item binding, [Int] position)
      */
     inline fun <reified VB : ViewBinding> onBindViews(crossinline bindViews: (binding: VB, position: Int) -> Unit) {
         baseAdapter = object : BaseAdapter() {

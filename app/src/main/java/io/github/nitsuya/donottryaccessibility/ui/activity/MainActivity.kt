@@ -79,9 +79,9 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
 
     override fun onResume() {
         super.onResume()
-        /** 刷新模块状态 */
+        /** Refresh the module status */
         refreshModuleStatus()
-        /** 检查模块激活状态 */
+        /** Check the module activation status */
         FrameworkTool.checkingActivated(context = this) { isValid ->
             isModuleValid = isValid
             refreshModuleStatus()

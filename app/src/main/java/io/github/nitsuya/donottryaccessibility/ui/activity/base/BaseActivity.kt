@@ -18,8 +18,6 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
 
     /**
      * Get the binding layout object
-     *
-     * 获取绑定布局对象
      */
     lateinit var binding: VB
 
@@ -30,9 +28,9 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
             param(LayoutInflaterClass)
         }?.get()?.invoke<VB>(layoutInflater) ?: error("binding failed")
         setContentView(binding.root)
-        /** 隐藏系统的标题栏 */
+        /** Hide the system title bar */
         supportActionBar?.hide()
-        /** 初始化沉浸状态栏 */
+        /** Initialize the edge-to-edge status bar */
         WindowCompat.getInsetsController(window, window.decorView).apply {
             isAppearanceLightStatusBars = isNotSystemInDarkMode
             isAppearanceLightNavigationBars = isNotSystemInDarkMode
@@ -42,10 +40,10 @@ abstract class BaseActivity<VB : ViewBinding> : AppCompatActivity() {
             window?.navigationBarColor = it
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) window?.navigationBarDividerColor = it
         }
-        /** 装载子类 */
+        /** Load the subclass */
         onCreate()
     }
 
-    /** 回调 [onCreate] 方法 */
+    /** Callback for [onCreate] */
     abstract fun onCreate()
 }

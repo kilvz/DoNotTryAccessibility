@@ -18,7 +18,7 @@ import org.xmlpull.v1.XmlPullParser
 import org.xmlpull.v1.XmlPullParserFactory
 
 /**
- * 全局配置存储控制类
+ * Global configuration storage controller.
  */
 object ConfigData {
 
@@ -32,13 +32,13 @@ object ConfigData {
         blockApps.refresh()
     }
 
-    /** 当前实例 - [Context] or [PackageParam] */
+    /** Current instance - [Context] or [PackageParam] */
     private var instance: Any? = null
 
     /**
-     * 初始化存储控制类
-     * @param instance 实例 - 只能是 [Context] or [PackageParam]
-     * @throws IllegalStateException 如果类型错误
+     * Initializes the storage controller.
+     * @param instance instance - must be [Context] or [PackageParam]
+     * @throws IllegalStateException if the type is invalid
      */
     fun init(instance: Any) {
         when (instance) {
@@ -48,8 +48,8 @@ object ConfigData {
     }
 
     /**
-     * 读取 [Set]<[String]> 数据
-     * @param key 键值名称
+     * Reads [Set]<[String]> data.
+     * @param key preference key name
      * @return [Set]<[String]>
      */
     internal fun getStringSet(key: String, value: Set<String> = hashSetOf()) = when (instance) {
@@ -59,9 +59,9 @@ object ConfigData {
     }
 
     /**
-     * 存入 [Set]<[String]> 数据
-     * @param key 键值名称
-     * @param value 键值内容
+     * Stores [Set]<[String]> data.
+     * @param key preference key name
+     * @param value preference value
      */
     internal fun putStringSet(key: String, value: Set<String>) {
         when (instance) {
@@ -72,8 +72,8 @@ object ConfigData {
     }
 
     /**
-     * 读取 [Int] 数据
-     * @param data 键值数据模板
+     * Reads [Int] data.
+     * @param data preference data template
      * @return [Int]
      */
     internal fun getInt(data: PrefsData<Int>) = when (instance) {
@@ -83,9 +83,9 @@ object ConfigData {
     }
 
     /**
-     * 存入 [Int] 数据
-     * @param data 键值数据模板
-     * @param value 键值内容
+     * Stores [Int] data.
+     * @param data preference data template
+     * @param value preference value
      */
     internal fun putInt(data: PrefsData<Int>, value: Int) {
         when (instance) {
@@ -96,8 +96,8 @@ object ConfigData {
     }
 
     /**
-     * 读取 [Boolean] 数据
-     * @param data 键值数据模板
+     * Reads [Boolean] data.
+     * @param data preference data template
      * @return [Boolean]
      */
     internal fun getBoolean(data: PrefsData<Boolean>) = when (instance) {
@@ -107,9 +107,9 @@ object ConfigData {
     }
 
     /**
-     * 存入 [Boolean] 数据
-     * @param data 键值数据模板
-     * @param value 键值内容
+     * Stores [Boolean] data.
+     * @param data preference data template
+     * @param value preference value
      */
     internal fun putBoolean(data: PrefsData<Boolean>, value: Boolean) {
         when (instance) {
@@ -159,18 +159,18 @@ object ConfigData {
 
 
     /**
-     * 导出配置到用户选择的URI
-     * @param context 当前Context
-     * @param uri 用户选择的保存位置URI
+     * Exports the configuration to a user-selected URI.
+     * @param context current Context
+     * @param uri URI of the save location selected by the user
      */
     fun exportConfig(
         context: Context,
         uri: Uri
     ): Boolean {
         return try {
-            // 使用 ConfigData 来获取配置
+            // Read the configuration from ConfigData
             val blockApps = ConfigData.blockApps.data
-            // 创建XML格式的配置内容
+            // Build the configuration content as XML
             val xmlContent = StringBuilder().apply {
                 appendLine("<?xml version='1.0' encoding='utf-8' standalone='yes' ?>")
                 appendLine("<map>")
@@ -181,7 +181,7 @@ object ConfigData {
                 appendLine("    </set>")
                 appendLine("</map>")
             }.toString()
-            // 使用ContentResolver写入文件
+            // Write the content through ContentResolver
             context.contentResolver.openOutputStream(uri)?.use { output ->
                 output.write(xmlContent.toByteArray())
             }
@@ -193,24 +193,24 @@ object ConfigData {
     }
 
     /**
-     * 从用户选择的URI导入配置
-     * @param activity 当前Activity实例
-     * @param uri 用户选择的文件URI
-     * @return 导入是否成功
+     * Imports the configuration from a user-selected URI.
+     * @param activity current Activity instance
+     * @param uri file URI selected by the user
+     * @return whether the import succeeded
      */
     fun importConfig(
         activity: Activity,
         uri: Uri
     ): Boolean {
         return try {
-            // 读取XML文件
+            // Open the XML file
             activity.contentResolver.openInputStream(uri)?.use { input ->
                 val parser = XmlPullParserFactory.newInstance().newPullParser().apply {
                     setInput(input, "UTF-8")
                 }
                 var newBlockApps: HashSet<String> = hashSetOf()
                 var eventType = parser.eventType
-                // 解析XML文件
+                // Parse the XML file
                 while (eventType != XmlPullParser.END_DOCUMENT) {
                     when (eventType) {
                         XmlPullParser.START_TAG -> {

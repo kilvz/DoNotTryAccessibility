@@ -121,9 +121,9 @@ object AndroidFrameworkHooker : YukiBaseHooker() {
         }
         FrameworkTool.Host.with(instance = this) {
             onRefreshFrameworkPrefsData {
-                /** 必要的延迟防止 Sp 存储不刷新 */
+                /** Required delay so SharedPreferences storage is refreshed */
                 SystemClock.sleep(500)
-                /** 刷新存储类 */
+                /** Refresh the storage controller */
                 ConfigData.refresh()
                 if (prefs.isPreferencesAvailable.not()) YLog.warn("Cannot refreshing app errors config data, preferences is not available")
             }

@@ -40,7 +40,7 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * 当前系统环境是否为简体中文
+ * Whether the current system locale is Simplified Chinese.
  * @return [Boolean]
  */
 val isSystemLanguageSimplifiedChinese
@@ -50,48 +50,48 @@ val isSystemLanguageSimplifiedChinese
     }
 
 /**
- * 系统深色模式是否开启
- * @return [Boolean] 是否开启
+ * Whether system dark mode is enabled.
+ * @return [Boolean] true if enabled
  */
 val Context.isSystemInDarkMode get() = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
 
 /**
- * 系统深色模式是否没开启
- * @return [Boolean] 是否开启
+ * Whether system dark mode is disabled.
+ * @return [Boolean] true if disabled
  */
 inline val Context.isNotSystemInDarkMode get() = !isSystemInDarkMode
 
 /**
- * dp 转换为 pxInt
- * @param context 使用的实例
+ * Converts dp to px as [Int].
+ * @param context context used to resolve display metrics
  * @return [Int]
  */
 fun Number.dp(context: Context) = dpFloat(context).toInt()
 
 /**
- * dp 转换为 pxFloat
- * @param context 使用的实例
+ * Converts dp to px as [Float].
+ * @param context context used to resolve display metrics
  * @return [Float]
  */
 fun Number.dpFloat(context: Context) = toFloat() * context.resources.displayMetrics.density
 
 /**
- * 获取 [Drawable]
- * @param resId 属性资源 ID
+ * Gets a [Drawable].
+ * @param resId drawable resource ID
  * @return [Drawable]
  */
 fun Resources.drawableOf(@DrawableRes resId: Int) = ResourcesCompat.getDrawable(this, resId, null) ?: error("Invalid resources")
 
 /**
- * 获取颜色
- * @param resId 属性资源 ID
+ * Gets a color.
+ * @param resId color resource ID
  * @return [Int]
  */
 fun Resources.colorOf(@ColorRes resId: Int) = ResourcesCompat.getColor(this, resId, null)
 
 /**
- * 得到 APP 安装包信息 (兼容)
- * @param packageName APP 包名
+ * Gets package info (with API compatibility).
+ * @param packageName app package name
  * @param flag [PackageInfoFlags]
  * @return [PackageInfo] or null
  */
@@ -103,13 +103,13 @@ private fun Context.getPackageInfoCompat(packageName: String, flag: Number = 0) 
 }.getOrNull()
 
 /**
- * 得到 APP 版本号 (兼容 [PackageInfo.getLongVersionCode])
- * @return [Int]
+ * Gets the app version code (compatible with [PackageInfo.getLongVersionCode]).
+ * @return [Long]
  */
 private val PackageInfo.versionCodeCompat get() = PackageInfoCompat.getLongVersionCode(this)
 
 /**
- * 获取系统中全部已安装应用列表
+ * Gets all installed packages on the system.
  * @return [List]<[PackageInfo]>
  */
 fun Context.listOfPackages() = runCatching {
@@ -120,69 +120,69 @@ fun Context.listOfPackages() = runCatching {
 }.getOrNull() ?: emptyList()
 
 /**
- * 得到 APP 名称
- * @param packageName APP 包名 - 默认为当前 APP
- * @return [String] 无法获取时返回 ""
+ * Gets the app label.
+ * @param packageName app package name - defaults to the current app
+ * @return [String] empty string if unavailable
  */
 fun Context.appNameOf(packageName: String = getPackageName()) =
     getPackageInfoCompat(packageName)?.applicationInfo?.loadLabel(packageManager)?.toString() ?: ""
 
 /**
- * 得到 APP 版本信息与版本号
- * @param packageName APP 包名 - 默认为当前 APP
- * @return [String] 无法获取时返回 ""
+ * Gets the app version name and version code.
+ * @param packageName app package name - defaults to the current app
+ * @return [String] empty string if unavailable
  */
 fun Context.appVersionBrandOf(packageName: String = getPackageName()) =
     if (appVersionNameOf(packageName).isNotBlank()) "${appVersionNameOf(packageName)}(${appVersionCodeOf(packageName)})" else ""
 
 /**
- * 得到 APP 版本名称
- * @param packageName APP 包名 - 默认为当前 APP
- * @return [String] 无法获取时返回 ""
+ * Gets the app version name.
+ * @param packageName app package name - defaults to the current app
+ * @return [String] empty string if unavailable
  */
 fun Context.appVersionNameOf(packageName: String = getPackageName()) = getPackageInfoCompat(packageName)?.versionName ?: ""
 
 /**
- * 得到 APP 版本号
- * @param packageName APP 包名 - 默认为当前 APP
- * @return [Long] 无法获取时返回 -1
+ * Gets the app version code.
+ * @param packageName app package name - defaults to the current app
+ * @return [Long] -1 if unavailable
  */
 fun Context.appVersionCodeOf(packageName: String = getPackageName()) = getPackageInfoCompat(packageName)?.versionCodeCompat ?: -1L
 
 /**
- * 得到 APP 目标 SDK 版本
- * @param packageName APP 包名 - 默认为当前 APP
- * @return [Int] 无法获取时返回 -1
+ * Gets the app target SDK version.
+ * @param packageName app package name - defaults to the current app
+ * @return [Int] -1 if unavailable
  */
 fun Context.appTargetSdkOf(packageName: String = getPackageName()) = getPackageInfoCompat(packageName)?.applicationInfo?.targetSdkVersion ?: -1
 
 /**
- * 得到 APP 最低 SDK 版本
- * @param packageName APP 包名 - 默认为当前 APP
- * @return [Int] 无法获取时返回 -1
+ * Gets the app minimum SDK version.
+ * @param packageName app package name - defaults to the current app
+ * @return [Int] -1 if unavailable
  */
 fun Context.appMinSdkOf(packageName: String = getPackageName()) = getPackageInfoCompat(packageName)?.applicationInfo?.minSdkVersion ?: -1
 
 /**
- * 获取 APP CPU ABI 名称
- * @param packageName APP 包名 - 默认为当前 APP
- * @return [String] 无法获取时返回 ""
+ * Gets the app CPU ABI name.
+ * @param packageName app package name - defaults to the current app
+ * @return [String] empty string if unavailable
  */
 fun Context.appCpuAbiOf(packageName: String = getPackageName()) = runCatching {
     ApplicationInfoClass.field { name = "primaryCpuAbi" }.get(getPackageInfoCompat(packageName)?.applicationInfo).string()
 }.getOrNull() ?: ""
 
 /**
- * 得到 APP 图标
- * @param packageName APP 包名 - 默认为当前 APP
- * @return [Drawable] 无发获取时返回 [R.drawable.ic_android]
+ * Gets the app icon.
+ * @param packageName app package name - defaults to the current app
+ * @return [Drawable] [R.drawable.ic_android] if unavailable
  */
 fun Context.appIconOf(packageName: String = getPackageName()) =
     getPackageInfoCompat(packageName)?.applicationInfo?.loadIcon(packageManager) ?: resources.drawableOf(R.drawable.ic_android)
 
 /**
- * 获取 [Serializable] (兼容)
- * @param key 键值名称
+ * Gets a [Serializable] extra (with API compatibility).
+ * @param key extra key
  * @return [T] or null
  */
 inline fun <reified T : Serializable> Intent.getSerializableExtraCompat(key: String): T? {
@@ -193,21 +193,21 @@ inline fun <reified T : Serializable> Intent.getSerializableExtraCompat(key: Str
 }
 
 /**
- * [List]<[T]> 转换为 [ArrayList]<[T]>
+ * Converts a [List]<[T]> to an [ArrayList]<[T]>.
  * @return [ArrayList]<[T]>
  */
 fun <T> List<T>.toArrayList() = toMutableList() as ArrayList<T>
 
 /**
- * 计算与当前时间戳相差的友好时间
- * @param now 刚刚
- * @param second 秒前
- * @param minute 分钟前
- * @param hour 小时前
- * @param day 天前
- * @param month 月前
- * @param year 年前
- * @return [String] 友好时间
+ * Formats the elapsed time since this timestamp in a friendly form.
+ * @param now just now
+ * @param second seconds ago
+ * @param minute minutes ago
+ * @param hour hours ago
+ * @param day days ago
+ * @param month months ago
+ * @param year years ago
+ * @return [String] friendly elapsed time
  */
 fun Long.difference(now: String, second: String, minute: String, hour: String, day: String, month: String, year: String) =
     ((System.currentTimeMillis() - this) / 1000).toInt().let { diff ->
@@ -227,9 +227,9 @@ fun Long.difference(now: String, second: String, minute: String, hour: String, d
     }
 
 /**
- * 保留小数
- * @param count 要保留的位数 - 默认 2 位 - 最多 7 位
- * @return [String] 得到的字符串数字 - 格式化失败返回原始数字的字符串
+ * Rounds to a fixed number of decimal places.
+ * @param count number of decimal places - defaults to 2, supports up to 7
+ * @return [String] formatted number, or the original value as a string if formatting fails
  */
 fun Number.decimal(count: Int = 2) = runCatching {
     DecimalFormat(
@@ -248,14 +248,14 @@ fun Number.decimal(count: Int = 2) = runCatching {
 }.getOrNull() ?: this
 
 /**
- * [Long] 转换为 UTC 时间
+ * Converts this [Long] timestamp to a UTC time string.
  * @return [String]
  */
 fun Long.toUtcTime() = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS", Locale.ROOT).format(Date(this)) ?: ""
 
 /**
- * 弹出 [Toast]
- * @param msg 提示内容
+ * Shows a [Toast].
+ * @param msg message text
  */
 fun Context.toast(msg: String) {
     runCatching {
@@ -264,10 +264,10 @@ fun Context.toast(msg: String) {
 }
 
 /**
- * 弹出 [Snackbar]
- * @param msg 提示内容
- * @param actionText 按钮文本 - 不写默认取消按钮
- * @param callback 按钮事件回调
+ * Shows a [Snackbar].
+ * @param msg message text
+ * @param actionText action button label - no action button when blank
+ * @param callback action click callback
  */
 fun Context.snake(msg: String, actionText: String = "", callback: () -> Unit = {}) =
     Snackbar.make((this as Activity).findViewById(android.R.id.content), msg, Snackbar.LENGTH_LONG).apply {
@@ -278,11 +278,11 @@ fun Context.snake(msg: String, actionText: String = "", callback: () -> Unit = {
 
 
 /**
- * 跳转到指定页面
+ * Navigates to the specified screen.
  *
- * [T] 为指定的 [Activity]
- * @param isOutSide 是否从外部启动
- * @param initiate [Intent] 方法体
+ * [T] is the target [Activity].
+ * @param isOutSide whether to launch it from outside the app
+ * @param initiate [Intent] builder body
  */
 inline fun <reified T : Activity> Context.navigate(isOutSide: Boolean = false, initiate: Intent.() -> Unit = {}) = runCatching {
     startActivity((if (isOutSide) Intent() else Intent(if (this is Service) applicationContext else this, T::class.java)).apply {
@@ -294,8 +294,8 @@ inline fun <reified T : Activity> Context.navigate(isOutSide: Boolean = false, i
 }.onFailure { toast(msg = "Start ${T::class.java.name} failed") }
 
 /**
- * 跳转 APP 自身设置界面
- * @param packageName 包名
+ * Opens this app's system settings screen.
+ * @param packageName package name
  */
 fun Context.openSelfSetting(packageName: String = this.packageName) = runCatching {
     startActivity(Intent().apply {
@@ -306,16 +306,16 @@ fun Context.openSelfSetting(packageName: String = this.packageName) = runCatchin
 }.onFailure { toast(msg = "Cannot open \"$packageName\"") }
 
 /**
- * 启动系统浏览器
- * @param url 网址
- * @param packageName 指定包名 - 可不填
+ * Opens the system browser.
+ * @param url URL to open
+ * @param packageName optional browser package name
  */
 fun Context.openBrowser(url: String, packageName: String = "") = runCatching {
     startActivity(Intent().apply {
         if (packageName.isNotBlank()) setPackage(packageName)
         action = Intent.ACTION_VIEW
         data = Uri.parse(url)
-        /** 防止顶栈一样重叠在自己的 APP 中 */
+        /** Prevent the browser from being stacked inside this app's task */
         flags = Intent.FLAG_ACTIVITY_NEW_TASK
     })
 }.onFailure {
@@ -324,16 +324,16 @@ fun Context.openBrowser(url: String, packageName: String = "") = runCatching {
 }
 
 /**
- * 当前 APP 是否可被启动
- * @param packageName 包名
+ * Whether the app can be launched.
+ * @param packageName package name
  */
 fun Context.isAppCanOpened(packageName: String = this.packageName) =
     runCatching { packageManager?.getLaunchIntentForPackage(packageName) != null }.getOrNull() ?: false
 
 /**
- * 启动指定 APP
- * @param packageName APP 包名 - 默认为当前 APP
- * @param userId APP 用户 ID - 默认 0
+ * Launches the specified app.
+ * @param packageName app package name - defaults to the current app
+ * @param userId app user ID - defaults to 0
  */
 fun Context.openApp(packageName: String = getPackageName(), userId: Int = 0) = runCatching {
     ContextClass.method {
@@ -344,10 +344,10 @@ fun Context.openApp(packageName: String = getPackageName(), userId: Int = 0) = r
 
 
 /**
- * 隐藏或显示启动器图标
+ * Hides or shows the launcher icon.
  *
- * - 你可能需要 LSPosed 的最新版本以开启高版本系统中隐藏 APP 桌面图标功能
- * @param isShow 是否显示
+ * - You may need the latest LSPosed version to hide app icons on the launcher on newer Android versions.
+ * @param isShow whether to show the icon
  */
 fun Context.hideOrShowLauncherIcon(isShow: Boolean) {
     packageManager?.setComponentEnabledSetting(
@@ -358,8 +358,8 @@ fun Context.hideOrShowLauncherIcon(isShow: Boolean) {
 }
 
 /**
- * 获取启动器图标状态
- * @return [Boolean] 是否显示
+ * Whether the launcher icon is currently shown.
+ * @return [Boolean]
  */
 val Context.isLauncherIconShowing
     get() = packageManager?.getComponentEnabledSetting(

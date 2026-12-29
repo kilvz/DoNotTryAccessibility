@@ -89,7 +89,7 @@ class AppsConfigActivity : BaseActivity<ActivityAppsConfigBinding>() {
                         setSelection(appFilters.name.length)
                     }
                 }
-                /** 设置 [AppFiltersBean.type] */
+                /** Set [AppFiltersBean.type] */
                 fun setAppFiltersType() {
                     appFilters.type = when {
                         binding.filtersRadioUser.isChecked -> AppFiltersType.USER
@@ -142,7 +142,7 @@ class AppsConfigActivity : BaseActivity<ActivityAppsConfigBinding>() {
         }
     }
 
-    /** 刷新列表数据 */
+    /** Refresh the list data */
     private suspend fun refreshData(waitRefreshTime: Long = 0) {
         binding.listProgressView.isVisible = true
         binding.exportIcon.isVisible = false
