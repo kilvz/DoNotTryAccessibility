@@ -3,6 +3,7 @@
 English edition of [Nitsuya/DoNotTryAccessibility](https://github.com/Nitsuya/DoNotTryAccessibility) — an Xposed module that hooks the Android system framework so apps believe accessibility is not enabled.
 
 [![DoNotTryAccessibility English Edition](https://img.shields.io/badge/DoNotTryAccessibility-English%20Edition-blue?logo=github)](https://github.com/kilvz/DoNotTryAccessibility)
+[![GitHub Release](https://img.shields.io/github/v/release/kilvz/DoNotTryAccessibility)](https://github.com/kilvz/DoNotTryAccessibility/releases)
 [![Xposed Module](https://img.shields.io/badge/Xposed-Module-blue)](#requirements)
 [![License](https://img.shields.io/github/license/kilvz/DoNotTryAccessibility)](https://github.com/kilvz/DoNotTryAccessibility/blob/main/LICENSE)
 ![Android SDK min 27](https://img.shields.io/badge/Android%20SDK-%3E%3D%2027-brightgreen?logo=android)
